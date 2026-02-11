@@ -58,7 +58,7 @@ public class CitaService {
 
     List<Cita> filtrar(String nombrePaciente, LocalDateTime fechaInicio, LocalDateTime fechaFin, EstadoCita estado) {
         return citaRepository.findAll(
-                Specification.where(CitaSpecifications.pacienteNombreContains(nombrePaciente));
+
         );
     }
 

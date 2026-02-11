@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.proxy.HibernateProxy;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -52,5 +53,15 @@ public class Cita {
     @Override
     public final int hashCode() {
         return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
+    }
+
+    public static class Specs {
+
+        public static Specification<Cita> tienePacienteConNombre(String nombrePaciente) {
+            return (root, query, builder) -> builder.like(
+                    builder.lower(root.get("paciente").get("nombre")),
+                    "%" + nombrePaciente.toLowerCase() + "%"
+            );
+        }
     }
 }
